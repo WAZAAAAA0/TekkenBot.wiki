@@ -1,6 +1,6 @@
 So the TekkenBotPrime has stopped working after a patch. This is a tutorial on how to fix-it-yourself if you know how to operate basic Cheat Engine stuff.
 <br/><br/><br/>
-What can CE do? It can read the RAM of a running game process to understand what's going on. In a nutshell, say you have 4 apples in-game -> scan 4, now 5 apples -> scan 5 boom now we have a little number that keeps track of how many apples we have. If my explanation made no sense download CE from "cheatengine.org":https://cheatengine.org/ and do the tutorial bundled within the installation, the first 3 steps should be enough to get you started.
+What can CE do? It can read the RAM of a running game process to understand what's going on. In a nutshell, say you have 4 apples in-game -> scan 4, now 5 apples -> scan 5 boom now we have a little number that keeps track of how many apples we have. If my explanation made no sense download CE from "cheatengine.org":https://cheatengine.org/ and do the tutorial bundled within the installation, the first 3 steps should teach you enough.
 
 The bot only needs one file to be updated after patches: @memory_address.ini@
 With the help of @CE_TekkenBot.CT@ we're gonna do that. Use that Cheat Table file to see what needs to be updated and what doesn't.
