@@ -22,7 +22,7 @@ Now open @CE_TekkenBot.CT@ with notepad and replace all outdated @player_data_po
 
 Every address in the CT has to work correctly in order for the bot to work, except for the IGNORABLE ones which are unnecessary. If we were "unlucky" and the patch was big so it changed a lot of things, we'll also have to fix many player data related offsets, but not necessarily all. If you suspect an offset only "moved" very slightly, you can @right click -> Browse this memory region@ to locate the new address by "naked eye".
 <br/><br/>
-Now I'm going to document how of how each address is supposed to "look like" with short descriptions. All addresses update once every 8 frames. Everything was tested with Akuma vs Akuma (unless specified otherwise), left side. Help yourself by pausing the game in order to freeze values for easier scanning (use the speedhack set to 0.00 if pausing is unavailable). ALWAYS PICK THE FIRST ADDRESS IN THE "Found" LIST.
+Now I'm going to document how of how each address is supposed to "look like" with short descriptions. All addresses update once every 8 frames. Everything was tested with Akuma vs Akuma (unless specified otherwise), left side. Help yourself by pausing the game in order to freeze values for easier scanning (use the speedhack set to 0.00 if pausing is unavailable). **ALWAYS PICK THE FIRST ADDRESS IN THE "Found" LIST.**
 ```
 frame_count
 - increases continuously during a match
