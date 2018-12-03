@@ -15,10 +15,12 @@ With a bit of luck, the patch was small so these were the only ones we need to u
 Here is how you do a pointer scan. This is for @player_data_pointer_offset@ (the most important one):
 VIDEO TUTORIAL BY roguelike2d: "https://youtu.be/wqY3A6R-gVM":https://youtu.be/wqY3A6R-gVM
 TEXT TUTORIAL:
-1. find any address like @p1_jump_flags@ (explained later)
+1. find any address like @p1_jump_flags@ (explained later, this is the easiest one to find)
 2. @right click -> Pointer scan for this address -> Max level 2 -> OK@
 3. hopefully the pointer scan found something. Copy whatever comes after @"TekkenGame-Win64-Shipping.exe"+...@ that's our @player_data_pointer_offset@
-Now open @CE_TekkenBot.CT@ with notepad and replace all outdated @player_data_pointer_offset@ instances with the new updated one and save. We're using search&replace with a file editor because it's faster than having to change them one by one.
+Now open @CE_TekkenBot.CT@, navigate to @Memory view -> View -> Userdefined symbols@ and update it from there.
+
+with notepad and replace all outdated @player_data_pointer_offset@ instances with the new updated one and save. We're using search&replace with a file editor because it's faster than having to change them one by one.
 
 Every address in the CT has to work correctly in order for the bot to work, except for the IGNORABLE ones which are unnecessary. If we were "unlucky" and the patch was big so it changed a lot of things, we'll also have to fix many player data related offsets, but not necessarily all. If you suspect an offset only "moved" very slightly, you can @right click -> Browse this memory region@ to locate the new address by "naked eye".
 <br/><br/>
