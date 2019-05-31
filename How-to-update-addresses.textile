@@ -128,7 +128,7 @@ Player 2 side needs to be searched separately.
 
 OPPONENT_NAME
 Another String type and another pointer scan (with offsets 0 8 114) is needed.
-NOT_LOGGED_IN	= playing practice mode in offline mode alone
+Search for NOT_LOGGED_IN while in practice mode.
 
 OPPONENT_SIDE
 This one uses the same base pointer address as OPPONENT_NAME, so we don't really need to search this, just copy it from OPPONENT_NAME with offsets 0 8 70.
