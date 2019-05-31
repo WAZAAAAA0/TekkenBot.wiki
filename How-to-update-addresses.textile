@@ -115,21 +115,25 @@ p1_attack_startup_end
 15	= LK
 16	= RP
 
+p1_char_id
+Full list of character ID's can be found inside MoveInfoEnums.py
+
 p1_movelist
-Not 100% necessary, but if it's outdated the "comm (input command)" column will show as N/A.
-Needs a different pointer address than the rest which is different for P1 and P2 sides. Pointer offset is still the same for both though (2E8)
+Not 100% necessary, when outdated the "comm (input command)" column will show as N/A.
+Unlike the rest of the addresses, this is a String type search and not a 4 Bytes.
+We need to do a pointer scan for this one just like we previously did for player_data_pointer_offset, this time using 2E8 as offset.
+Player 2 side needs to be searched separately.
 [Mr.X]	= Akuma
 [NINA]	= Nina
 
 OPPONENT_NAME
-Needs yet another different pointer address than the rest.
-The pointer offsets are always the same (0 8 114) so you can feed those to the pointer scan.
+Another String type and another pointer scan (with offsets 0 8 114) is needed.
 NOT_LOGGED_IN	= playing practice mode in offline mode alone
 
 OPPONENT_SIDE
-Always the same pointer offsets (0 8 70), and the same pointer address as OPPONENT_NAME so you don't really need to search this.
-0	= if you picked right
-1	= if you picked left
+This one uses the same base pointer address as OPPONENT_NAME, so we don't really need to search this, just copy it from OPPONENT_NAME with offsets 0 8 70.
+0	= if you, the player, picked right side
+1	= if you, the player, picked left side
 ```
 
 **rollback_frame_offset**
@@ -145,7 +149,7 @@ Find both @p1_jump_flags@ and @p2_jump_flags@, then calculate the difference bet
 6BED6DC4-6BED0554=6870. There it is.
 
 
-Now that you have all the updated addresses, feed them to @memory_address.ini@ and hopefully the bot should work again. Make sure to share the new INI and the CT files with everyone "here.":https://github.com/WAZAAAAA0/TekkenBot/issues/1
+Now that you have all the updated addresses, feed them to @memory_address.ini@ and hopefully the bot should work again. Make sure to share the new INI and the CT files with everyone "here":https://github.com/WAZAAAAA0/TekkenBot/issues/1 or submit a pull request.
 <br/><br/><br/>
 TL;DR
 The bot needs @memory_address.ini@ to be updated after almost every patch. All those addresses are also contained in @CE_TekkenBot.CT@, which you're going to fix. Open a CT while it still works, remember how correct addresses are supposed to look like, and fix it next time it breaks. Share the fix.
