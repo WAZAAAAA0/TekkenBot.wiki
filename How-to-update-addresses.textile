@@ -87,7 +87,7 @@ p1_power_crush
 
 p1_jump_flags
 75497472	= idle
-8519680		= neutral jump at its peak
+8519680		= neutral jump at peak height
 
 p1_cancel_window
 65536	= idle
@@ -142,7 +142,7 @@ Noticed how when you search for some address, you get 8 copies? You just need to
 6BEEABD4-6BED0554=1A680. There we have it, in this patch the rollback offset is 1A680.
 
 **p2_data_offset**
-This one is used to update all the p2 addresses at once.
+This one is used to update all the player 2 addresses at once.
 Find both @p1_jump_flags@ and @p2_jump_flags@, then calculate the difference between the two. For example: 
 @p1_jump_flags@ = 65E50554
 @p2_jump_flags@ = 65E56DC4
