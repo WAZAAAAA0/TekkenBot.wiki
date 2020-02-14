@@ -83,7 +83,7 @@ p1_complex_move_state
 p1_power_crush
 0	= idle
 100	= (super armor) charging focus attack
-72	= (hyper armor) Rage Art, full screen running tackle
+75	= (hyper armor) Rage Art, full screen running tackle
 
 p1_jump_flags
 IMPORTANT: this is a 2 Bytes Value Type search
