@@ -86,8 +86,9 @@ p1_power_crush
 72	= (hyper armor) Rage Art, full screen running tackle
 
 p1_jump_flags
-0	= idle
-8	= jump
+IMPORTANT: this is a 2 Bytes Value Type search
+2304	= idle
+260	= neutral jump at peak height
 
 p1_cancel_window
 65536	= idle
