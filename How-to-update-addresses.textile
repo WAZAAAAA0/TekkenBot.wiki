@@ -16,7 +16,7 @@ Here is how you do a pointer scan. This is for @player_data_pointer_offset@ (the
 VIDEO TUTORIAL BY roguelike2d: "https://youtu.be/wqY3A6R-gVM":https://youtu.be/wqY3A6R-gVM
 TEXT TUTORIAL:
 1. find any address like @p1_jump_flags@ (explained later, this is the easiest one to find)
-2. @right click -> Pointer scan for this address -> Max level 2 -> OK@
+2. @right click -> Pointer scan for this address -> OK@
 3. hopefully the pointer scan found something. Copy whatever comes after @"TekkenGame-Win64-Shipping.exe"+...@ that's our @player_data_pointer_offset@
 Now open @CE_TekkenBot.CT@, navigate to @Memory view -> View -> Userdefined symbols@ and update it from there.
 
