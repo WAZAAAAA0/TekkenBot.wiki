@@ -153,4 +153,4 @@ Find both @p1_jump_flags@ and @p2_jump_flags@, then calculate the difference bet
 Now that you have all the updated addresses, feed them to @memory_address.ini@ and hopefully the bot should work again. Make sure to share the new INI and the CT files with everyone "here":https://github.com/WAZAAAAA0/TekkenBot/issues/1 or submit a pull request.
 <br/><br/><br/>
 TL;DR
-The bot needs @memory_address.ini@ to be updated after almost every patch. All those addresses are also contained in @CE_TekkenBot.CT@, which you're going to fix. Open a CT while it still works, remember how correct addresses are supposed to look like, and fix it next time it breaks. Share the fix.
+The bot needs @memory_address.ini@ to be updated after almost every game patch. All those addresses are also contained inside @CE_TekkenBot.CT@, which you’re going to fix. Open a CT while it still works, memorize how correct addresses are supposed to look like, and fix them next time they break. Share the fix with everyone when you're done.
