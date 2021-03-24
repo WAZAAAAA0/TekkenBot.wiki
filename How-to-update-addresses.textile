@@ -2,7 +2,7 @@ So the TekkenBotPrime has stopped working after a patch. This is a tutorial on h
 <br/><br/><br/>
 What can CE do? It can read the RAM of a running game process to understand what's going on. In a nutshell, say you have 4 apples in-game -> scan 4, now 5 apples -> scan 5 boom now we have a little number that keeps track of how many apples we have. If my explanation made no sense download CE from "cheatengine.org":https://cheatengine.org/ and do the tutorial bundled within the installation (@Tutorial-i386.exe@), the first 3 steps should teach you enough and shouldn't take longer than 10 minutes to complete.
 
-The bot only needs one file to be updated after patches: @memory_address.ini@
+The bot (usually) only needs one file to be updated after patches: @memory_address.ini@
 With the help of @CE_TekkenBot.CT@ we're gonna do that. Use that Cheat Table file to see what needs to be updated and what doesn't.
 
 The bot needs 4 different pointer addresses to function:
@@ -22,7 +22,7 @@ Now open @CE_TekkenBot.CT@, navigate to @Memory view -> View -> Userdefined symb
 
 Every address in the CT has to work correctly in order for the bot to work, except for the IGNORABLE ones which are unnecessary. If we were "unlucky" and the patch was big so it changed a lot of things, we'll also have to fix many player data related offsets, but not necessarily all. If you suspect an offset only "moved" very slightly, you can @right click -> Browse this memory region@ to locate the new address by "naked eye".
 <br/><br/>
-Now I'm going to document how of how each address is supposed to "look like" with short descriptions. All addresses update once every 8 frames. Everything was tested with Akuma vs Akuma (unless specified otherwise), left side. Help yourself by pausing the game in order to freeze values for easier scanning (use the speedhack set to 0.00 if pausing is unavailable). **ALWAYS PICK THE FIRST ADDRESS IN THE "Found" LIST.**
+Now I'm going to document how of how each address is supposed to "look like" with short descriptions. `Value Type` is `4 Bytes` unless specified otherwise. All addresses update once every 8 frames. Everything was tested with Akuma vs Akuma (unless specified otherwise), left side. Help yourself by pausing the game in order to freeze values for easier scanning (use the speedhack set to 0.00 if pausing is unavailable). **ALWAYS PICK THE FIRST ADDRESS IN THE "Found" LIST.**
 ```
 frame_count
 - increases continuously during a match
@@ -54,9 +54,17 @@ p1_hit_outcome
 12	= RP hitstun from the front (no counter hit)
 
 p1_attack_type
-0	= idle
-1	= low
-5	= high
+NOTE: this is a 1 Byte Value Type address
+0	= no hit/unknown
+1	= Low
+2	= Medium (blockable standing)
+3	= Special Medium (blockable standing, blockable crouching)
+4	= Special Low (blockable standing, blockable crouching, low parryable/hopkickable e.g. dickjabs)
+5	= High
+7	= unblockable Medium (e.g. Akuma raging demon, flying laser Devil Jin)
+8	= unblockable High (Devil Jin laser, Akuma full charge focus attack)
+10	= Medium Throw (e.g. universal running tackle throw)
+11	= Air (e.g. Devil Jin anti-air laser, Shotgun accessory)
 
 p1_simple_move_state
 3	= idle
@@ -69,11 +77,12 @@ p1_stun_type
 65536	= hitting with RP
 
 p1_throw_tech
-Universal/standard throws are a bit bugged and show as 1 or 2 randomly even though they can actually be broken both ways, so use specific ones instead
-0	= idle/unbreakable throw
-1	= receiving a throw that is breakable with LP (Nina 3AL)
-2	= receiving a throw that is breakable with RP (Nina 3AR)
-3	= receiving a throw that is breakable with AP (Nina 9AP)
+NOTE: this is a 1 Byte Value Type address
+Universal/standard throws are a bit bugged and show as 1 or 2 randomly even though they can actually be broken both ways, so use character-specific ones instead
+29	= idle/unbreakable throw
+28	= receiving a throw that is breakable with LP (Nina 3AL)
+31	= receiving a throw that is breakable with RP (Nina 3AR)
+30	= receiving a throw that is breakable with AP (Nina 9AP)
 
 p1_complex_move_state
 0	= idle
@@ -86,7 +95,7 @@ p1_power_crush
 75	= (hyper armor) Rage Art, full screen running tackle
 
 p1_jump_flags
-IMPORTANT: this is a 2 Bytes Value Type search
+NOTE: this is a 2 Bytes Value Type address
 2304	= idle
 260	= neutral jump at peak height
 
@@ -98,14 +107,25 @@ p1_damage_taken
 Total damage received. Enable "Attack Info" in practice mode to see this.
 
 p1_input_attack
-0	= idle
-1024	= holding RP
-2048	= holding LK
+0	= no input
+512	= LP
+1024	= RP
+2048	= LK
+4096	= RK
+8192	= RA
+1563	= AP (512+1024)
 
 p1_input_direction
-32	= idle
-4	= holding down
-256	= holding up
+(numpad notation directions)
+2	= 1
+4	= 2
+8	= 3
+16	= 4
+32	= 5
+64	= 6
+128	= 7
+256	= 8
+512	= 9
 
 p1_attack_startup
 0	= idle
@@ -121,11 +141,12 @@ Full list of character ID's can be found inside MoveInfoEnums.py
 
 p1_movelist
 Not 100% necessary, when outdated the "comm (input command)" column will show as N/A.
-Unlike the rest of the addresses, this is a String type search and not a 4 Bytes.
+NOTE: this is a String Value Type address
 We need to do a pointer scan for this one just like we previously did for player_data_pointer_offset, this time using 2E8 as offset.
 Player 2 side needs to be searched separately.
 [Mr.X]	= Akuma
 [NINA]	= Nina
+[BOB_SATSUMA]	= Bob
 
 OPPONENT_NAME
 Another String type and another pointer scan (with offsets 0 8 114) is needed.
