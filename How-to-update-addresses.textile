@@ -1,4 +1,4 @@
-So the TekkenBotPrime has stopped working after a patch. This is a tutorial on how to fix-it-yourself if you know how to operate basic Cheat Engine stuff.
+So, TekkenBotPrime has stopped working after a patch. This is a tutorial on how to fix-it-yourself if you know how to operate basic Cheat Engine stuff.
 <br/><br/><br/>
 What can CE do? It can read the RAM of a running game process to understand what's going on. In a nutshell, say you have 4 apples in-game -> scan 4, now 5 apples -> scan 5 boom now we have a little number that keeps track of how many apples we have. If my explanation made no sense download CE from "cheatengine.org":https://cheatengine.org/ and do the tutorial bundled within the installation (@Tutorial-i386.exe@), the first 3 steps should teach you enough and shouldn't take longer than 10 minutes to complete.
 
@@ -16,13 +16,13 @@ Here is how you do a pointer scan. This is for @player_data_pointer_offset@ (the
 VIDEO TUTORIAL BY roguelike2d: "https://youtu.be/wqY3A6R-gVM":https://youtu.be/wqY3A6R-gVM
 TEXT TUTORIAL:
 1. find any address like @p1_jump_flags@ (explained later, this is the easiest one to find)
-2. @right click -> Pointer scan for this address -> OK@
-3. hopefully the pointer scan found something. Copy whatever comes after @"TekkenGame-Win64-Shipping.exe"+...@ that's our @player_data_pointer_offset@
+2. @right click -> Pointer scan for this address -> OK@, hopefully the pointer scan will find something
+3. order the list by clicking the second to last column (this is to grab shortest offsets already used in the previous patch), copy whatever comes after @"TekkenGame-Win64-Shipping.exe"+...@ that's our @player_data_pointer_offset@
 Now open @CE_TekkenBot.CT@, navigate to @Memory view -> View -> Userdefined symbols@ and update it from there.
 
 Every address in the CT has to work correctly in order for the bot to work, except for the IGNORABLE ones which are unnecessary. If we were "unlucky" and the patch was big so it changed a lot of things, we'll also have to fix many player data related offsets, but not necessarily all. If you suspect an offset only "moved" very slightly, you can @right click -> Browse this memory region@ to locate the new address by "naked eye".
 <br/><br/>
-Now I'm going to document how of how each address is supposed to "look like" with short descriptions. `Value Type` is `4 Bytes` unless specified otherwise. All addresses update once every 8 frames. Everything was tested with Akuma vs Akuma (unless specified otherwise), left side. Help yourself by pausing the game in order to freeze values for easier scanning (use the speedhack set to 0.00 if pausing is unavailable). **ALWAYS PICK THE FIRST ADDRESS IN THE "Found" LIST.**
+Now I'm going to document how of how each address is supposed to "look like" with short descriptions. @Value Type@ is @4 Bytes@ unless specified otherwise. All addresses update once every 8 frames. Ignore green (static) addresses. Everything was tested with Akuma vs Akuma (unless specified otherwise), left side. Help yourself by pausing the game in order to freeze values for easier scanning (use the speedhack set to 0.00 if pausing is unavailable). **ALWAYS PICK THE FIRST ADDRESS IN THE "Found" LIST.**
 ```
 frame_count
 - increases continuously during a match
