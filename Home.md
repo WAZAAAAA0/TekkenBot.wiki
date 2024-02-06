@@ -1,0 +1,1 @@
+#  [How to update addresses](<https://github.com/WAZAAAAA0/TekkenBot/wiki/How-to-update-addresses>)
